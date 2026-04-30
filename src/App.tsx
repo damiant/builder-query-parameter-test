@@ -1,33 +1,17 @@
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import First from './pages/First'
+import Second from './pages/Second'
 import './App.css'
 
 function App() {
-  const params = new URLSearchParams(window.location.search)
-  const randomNum = Math.floor(Math.random() * 100000)
-  const testUrl = `${window.location.pathname}?test=${randomNum}`
-
   return (
-    <section id="center">
-      {params.size > 0 ? (
-        <div className="query-params">
-          <p className="query-params-heading">Query string parameters:</p>
-          <ul className="query-params-list">
-            {Array.from(params.entries()).map(([key, value]) => (
-              <li key={key} className="query-param-item">
-                <span className="param-key">{key}</span>
-                <span className="param-equals">=</span>
-                <span className="param-value">{value}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        <p className="no-params">No query string parameters in the current URL.</p>
-      )}
-      <p className="test-link-label">
-        Try this URL with a random <code>test</code> param:{' '}
-        <a href={testUrl} className="test-link">{window.location.origin}{testUrl}</a>
-      </p>
-    </section>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/first" element={<First />} />
+        <Route path="/second" element={<Second />} />
+        <Route path="/" element={<Navigate to="/first" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
